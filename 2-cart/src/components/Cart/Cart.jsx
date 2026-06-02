@@ -3,15 +3,13 @@ import CartItem from '../CartItem/CartItem';
 import { useCartStore } from '../../store/useCartStore';
 
 function Cart() {
-  // TODO: useCartStore에서 cart, clearCart, getQuantity, getTotalPrice를 가져오세요.
-  const cart = /* ??? */;
-  const clearCart = /* ??? */;
-  const Quantity = /* ??? */; // Hint: getQuantity()를 호출한 결과값
-  const TotalPrice = /* ??? */; // Hint: getTotalPrice()를 호출한 결과값
+  const cart = useCartStore((state) => state.cart);
+  const clearCart = useCartStore((state) => state.clearCart);
+  const Quantity = useCartStore((state) => state.getQuantity)();
+  const TotalPrice = useCartStore((state) => state.getTotalPrice)();
 
-  // TODO: clearCart를 호출하는 함수를 작성하세요.
   const clearAllItem = () => {
-    /* ??? */
+    clearCart();
   };
 
   return (

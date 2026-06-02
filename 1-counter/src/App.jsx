@@ -1,14 +1,10 @@
 import { useCountStore } from './store';
 
 function App() {
-  // TODO: useCountStore에서 count, increase, decrease를 가져와보세요.
-  // Hint: useCountStore((state) => state.xxx) 형태로 개별 구독합니다.
-  const count = /* ??? */;
-  const increase = /* ??? */;
-  const decrease = /* ??? */;
-
-  // 🎯 미션: reset도 여기서 가져오세요!
-  // const reset = /* ??? */;
+  const count = useCountStore((state) => state.count);
+  const increase = useCountStore((state) => state.increase);
+  const decrease = useCountStore((state) => state.decrease);
+  const reset = useCountStore((state) => state.reset);
 
   return (
     <div style={{ textAlign: 'center', marginTop: '100px' }}>
@@ -17,7 +13,7 @@ function App() {
       <div style={{ display: 'flex', gap: '8px', justifyContent: 'center' }}>
         <button onClick={increase}>+1</button>
         <button onClick={decrease}>-1</button>
-        {/* 🎯 미션: 초기화 버튼을 추가해보세요! */}
+        <button onClick={reset}>초기화</button>
       </div>
     </div>
   );

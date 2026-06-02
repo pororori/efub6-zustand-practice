@@ -3,16 +3,17 @@ import { useCartStore } from '../../store/useCartStore';
 const ProductCard = ({ data }) => {
   const { id, title, description, price } = data;
 
-  // TODO: useCartStore에서 cart와 addItem을 가져오세요.
-  const cart = /* ??? */;
-  const addItem = /* ??? */;
+  const cart = useCartStore((state) => state.cart);
+  const addItem = useCartStore((state) => state.addItem);
 
-  // 이미 장바구니에 담긴 상품인지 확인
   const isAlreadyInCart = cart.filter((e) => e.id === id).length > 0;
 
-  // TODO: 장바구니에 없으면 addItem 호출, 있으면 alert를 띄워주세요.
   const AddToCart = () => {
-    /* ??? */
+    if (isAlreadyInCart) {
+      alert('이미 장바구니에 담긴 상품입니다!');
+    } else {
+      addItem(data);
+    }
   };
 
   return (

@@ -3,12 +3,10 @@ import { useCartStore } from '../../store/useCartStore';
 const CartItem = ({ data }) => {
   const { id, title, description, price } = data;
 
-  // TODO: useCartStore에서 removeItem을 가져오세요.
-  const removeItem = /* ??? */;
+  const removeItem = useCartStore((state) => state.removeItem);
 
-  // TODO: removeItem에 현재 아이템의 id를 넘겨 호출하는 함수를 작성하세요.
   const removeFromCart = () => {
-    /* ??? */
+    removeItem(id);
   };
 
   return (
